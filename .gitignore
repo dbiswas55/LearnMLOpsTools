@@ -1,0 +1,11 @@
+.DS_Store
+venv312/
+
+data/
+
+checkpoints/
+wandb/
+
+checkpoints_mlflow/
+mlruns/
+mlflow.db
