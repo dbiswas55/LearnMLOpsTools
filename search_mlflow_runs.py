@@ -6,7 +6,7 @@ EXPERIMENT_NAME = "fashionmnist-pytorch-demo"
 
 def main():
     # Optional if using a local tracking server:
-    # mlflow.set_tracking_uri("http://localhost:5000")
+    mlflow.set_tracking_uri("http://localhost:5000")
 
     print("\nAll runs in experiment:")
     runs_df = mlflow.search_runs(

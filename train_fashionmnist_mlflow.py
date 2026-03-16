@@ -102,13 +102,12 @@ def seed_everything(seed: int = 42):
 
 def get_device():
     if torch.cuda.is_available():
-        return torch.device("cuda")
-
-    if torch.backends.mps.is_available() and torch.backends.mps.is_built():
-        return torch.device("mps")
-
-    return torch.device("cpu")
-
+        device = torch.device("cuda")
+    elif torch.backends.mps.is_available():
+        device = torch.device("mps")
+    else:
+        device = torch.device("cpu")
+    return device
 
 # ============================================================
 # DATA
@@ -391,7 +390,7 @@ def main():
     mlflow.set_experiment(config["experiment_name"])
 
     # Optional if you are running a local tracking server:
-    # mlflow.set_tracking_uri("http://localhost:5000")
+    mlflow.set_tracking_uri("http://localhost:5000")
 
     with mlflow.start_run(run_name=config["run_name"]):
         # Tags are MLflow's best equivalent to W&B grouping / extra metadata
